@@ -1,0 +1,73 @@
+-- ═══════════════════════════════════════════════════════════════
+-- TradeSign Force — Rayfield UI Edition
+-- ═══════════════════════════════════════════════════════════════
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "TradeSign Force",
+    LoadingTitle = "TradeSign Force",
+    LoadingSubtitle = "by Cosmic",
+    ConfigurationSaving = {
+        Enabled = false,
+        FolderName = nil,
+        FileName = "TradeSignForce"
+    },
+    KeySystem = false
+})
+
+local MainTab = Window:CreateTab("Main", nil)
+
+-- Target Username Input
+MainTab:CreateInput({
+    Name = "Target Username",
+    PlaceholderText = "Enter username...",
+    RemoveTextAfterFocusLost = false,
+    Flag = "TargetUser",
+    Callback = function(Text)
+        _G.TargetUsername = Text
+    end
+})
+
+-- Freeze Player Toggle
+MainTab:CreateToggle({
+    Name = "❄️ Freeze Player",
+    Flag = "FreezePlayer",
+    Callback = function(Value)
+        _G.FreezePlayer = Value
+        if Value then
+            -- Add freeze logic here
+        else
+            -- Add unfreeze logic here
+        end
+    end
+})
+
+-- Force TradeSign Toggle
+MainTab:CreateToggle({
+    Name = "🔄 Force TradeSign",
+    Flag = "ForceTradeSign",
+    Callback = function(Value)
+        _G.ForceTradeSign = Value
+        if Value then
+            -- Add force trade sign logic here
+        else
+            -- Add stop logic here
+        end
+    end
+})
+
+-- Spoof Toggle
+MainTab:CreateToggle({
+    Name = "🚨 Spoof",
+    Flag = "Spoof",
+    Callback = function(Value)
+        _G.SpoofEnabled = Value
+        if Value then
+            -- Add spoof logic here
+        else
+            -- Add unspoof logic here
+        end
+    end
+})
+
+Rayfield:LoadConfiguration()
